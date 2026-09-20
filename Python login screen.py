@@ -1,27 +1,47 @@
 import time
-nome = 0
-senha = 0
-opcao = 0
-senha_Digitada = 0
-while opcao != 2 and opcao != 3:
-    print('[1]Cadastrar'
-          '[2]Logar'
-          '[3]Sair')
-    opcao = int(input('Digite sua opcao: '))
-    if opcao == 1:
-        print('Vamos criar sua conta')
-        nome = str(input('Qual seu nome? '))
-        senha = int(input('Crie uma senha numerica: '))
-print('Criando conta')
-time.sleep(2)
-while opcao != 1:
-    print('[1]Entrar'
-            '[2]Sair')
-    opcao = int(input('Digite sua opcao: '))
-    if opcao == 1:
-        senha_Digitada = int(input('Digite sua senha: '))
-        if senha_Digitada == senha:
-            print('Logado com sucesso')
-        else:
-            print('Senha incorreta')
 
+cadastro = []
+pessoas = []
+resp = 0
+
+while True:
+    print('-'*30)
+    print('Vamos cadastrar seu usuário')
+    print('-' * 30)
+
+    cadastro.append(str(input('Digite seu nome:')))
+    cadastro.append(str(input('Crie uma senha: ')))
+    pessoas.append(cadastro[:])
+    cadastro.clear()
+
+    print('-'*30)
+    print('Usuário cadastrado com sucesso')
+    print('-'*30)
+
+    resp = str(input('Quer continuar? [S/N] ')).upper()[0]
+    if resp == 'N':
+        break
+
+print('-'*30)
+print('Vamos logar')
+print('-'*30)
+
+while True:
+    usuario = str(input('Digite seu usuário: '))
+    senha = str(input('Digite sua senha: '))
+
+    logado = False
+    for pessoa in pessoas:
+        if pessoa[0] == usuario and pessoa[1] == senha:
+            logado = True
+            break
+
+    if logado:
+        print('-'*30)
+        print(f'Bem-vindo, {usuario}!')
+        print('-'*30)
+        break
+    else:
+        print('-'*30)
+        print('Usuário ou senha incorretos. Tente novamente.')
+        print('-'*30)
